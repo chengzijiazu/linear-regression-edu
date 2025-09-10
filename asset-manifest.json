@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/linear-regression-edu/static/css/main.7555d8cd.css",
+    "main.js": "/linear-regression-edu/static/js/main.8b37630b.js",
+    "index.html": "/linear-regression-edu/index.html",
+    "main.7555d8cd.css.map": "/linear-regression-edu/static/css/main.7555d8cd.css.map",
+    "main.8b37630b.js.map": "/linear-regression-edu/static/js/main.8b37630b.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7555d8cd.css",
+    "static/js/main.8b37630b.js"
+  ]
+}
