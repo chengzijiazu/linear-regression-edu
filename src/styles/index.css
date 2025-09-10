@@ -1,0 +1,322 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Color Variables - Following Apple Design Language */
+:root {
+  /* Primary Colors */
+  --color-text-primary: #1d1d1f;
+  --color-accent: #ff9500;
+  
+  /* Semantic Colors */
+  --color-success: #34c759;
+  --color-error: #ff3b30;
+  --color-data-point: #af52de;
+  
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f7;
+  --color-bg-tertiary: #e8e8ed;
+  
+  /* Dark mode colors */
+  --color-bg-primary-dark: #000000;
+  --color-bg-secondary-dark: #1c1c1e;
+  --color-text-primary-dark: #ffffff;
+  
+  /* Typography Scale */
+  --font-size-title-large: 32px;
+  --font-size-title-section: 24px;
+  --font-size-title-card: 20px;
+  --font-size-body: 16px;
+  --font-size-caption: 14px;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  /* Card Properties */
+  --card-width: 340px;
+  --card-height: 240px;
+  --card-radius: 12px;
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  
+  /* Animations */
+  --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-page: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Typography System - SF Pro inspired */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Heading Styles */
+h1, .title-large {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: var(--font-size-title-large);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2, .title-section {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: var(--font-size-title-section);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3, .title-card {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-size: var(--font-size-title-card);
+  font-weight: 600;
+}
+
+.caption {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+/* Layout System */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-width), 1fr));
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--card-width) * 1.2), 1fr));
+}
+
+.grid-1 {
+  grid-template-columns: 1fr;
+}
+
+/* Card Component */
+.card {
+  background: var(--color-bg-primary);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  min-height: var(--card-height);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-bg-tertiary);
+}
+
+.card-title {
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-description {
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
+.card-content {
+  padding: var(--spacing-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-interactive {
+  width: 100%;
+  height: 200px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--spacing-sm);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button Styles */
+.button {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button:hover {
+  background: #e6850e;
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button-secondary {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.button-secondary:hover {
+  background: var(--color-bg-tertiary);
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--color-bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--transition-fast);
+  border-radius: 2px;
+}
+
+/* Badge System */
+.badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: white;
+}
+
+.badge-success {
+  background: var(--color-success);
+}
+
+.badge-progress {
+  background: var(--color-accent);
+}
+
+.badge-pending {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  :root {
+    --card-width: 300px;
+  }
+  
+  .container {
+    padding: var(--spacing-md);
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --card-width: 100%;
+    --font-size-title-large: 28px;
+    --font-size-title-section: 22px;
+  }
+  
+  .container {
+    padding: var(--spacing-md);
+  }
+  
+  .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    min-height: 200px;
+  }
+  
+  .card-interactive {
+    height: 150px;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: var(--color-text-primary-dark);
+    --color-bg-primary: var(--color-bg-primary-dark);
+    --color-bg-secondary: var(--color-bg-secondary-dark);
+    --color-bg-tertiary: #2c2c2e;
+  }
+  
+  .card {
+    border: 1px solid var(--color-bg-tertiary);
+  }
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+.mb-xxl { margin-bottom: var(--spacing-xxl); }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+
+.accent-color { color: var(--color-accent); }
+.success-color { color: var(--color-success); }
+.error-color { color: var(--color-error); }
